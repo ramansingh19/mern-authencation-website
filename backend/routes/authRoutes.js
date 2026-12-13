@@ -23,7 +23,19 @@ const authAttemptLimiter = rateLimit({
   },
 });
 
-const passwordResetLimiter = rateLimit({
+// Limit recovery emails per IP to reduce abuse and avoid account enumeration.
+const forgotPasswordLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many password reset attempts. Please try again later.",
+  },
+});
+
+const resetPasswordLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
   standardHeaders: true,
@@ -36,8 +48,8 @@ const passwordResetLimiter = rateLimit({
 
 router.post("/register", authAttemptLimiter, registerUser);
 router.post("/login", authAttemptLimiter, loginUser);
-router.post("/forgot-password", passwordResetLimiter, forgotPassword);
-router.post("/reset-password", passwordResetLimiter, resetPassword);
+router.post("/forgot-password", forgotPasswordLimiter, forgotPassword);
+router.post("/reset-password", resetPasswordLimiter, resetPassword);
 router.get("/me", authMiddleware, getCurrentUser);
 
 module.exports = router;

@@ -27,7 +27,9 @@ function RequireAuth({ children }) {
 
 function AppLayout() {
   const { pathname } = useLocation();
-  const isAuthRoute = AUTH_ROUTES.includes(pathname);
+  const isAuthRoute = AUTH_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
 
   return (
     <div className={`app-shell${isAuthRoute ? " app-shell-auth" : ""}`}>
@@ -37,7 +39,8 @@ function AppLayout() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/reset-password" element={<Navigate to="/forgot-password" replace />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route
           path="/dashboard"
           element={

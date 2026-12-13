@@ -25,12 +25,12 @@ const userSchema = new mongoose.Schema(
       select: false,
     },
 
-    passwordResetTokenHash: {
+    resetPasswordToken: {
       type: String,
       select: false,
     },
 
-    passwordResetExpires: {
+    resetPasswordExpires: {
       type: Date,
       select: false,
     },

@@ -5,12 +5,14 @@ const User = require("../models/userModels");
 const {
   assertPasswordResetEmailConfigured,
   sendPasswordResetEmail,
-} = require("../services/emailService");
+} = require("../utils/emailService");
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_MIN_LENGTH = 6;
 const PASSWORD_MAX_BYTES = 72;
+const RESET_PASSWORD_MIN_LENGTH = 8;
 const PASSWORD_RESET_TTL_MS = 15 * 60 * 1000;
+// This response is intentionally identical for existing and unknown emails.
 const PASSWORD_RESET_MESSAGE =
   "If an account exists for that email, a password reset link will be sent.";
 
@@ -23,9 +25,16 @@ const isValidPassword = (password) =>
   Buffer.byteLength(password, "utf8") <= PASSWORD_MAX_BYTES &&
   /[A-Z]/.test(password);
 
+const isValidResetPassword = (password) =>
+  typeof password === "string" &&
+  Array.from(password).length >= RESET_PASSWORD_MIN_LENGTH &&
+  Buffer.byteLength(password, "utf8") <= PASSWORD_MAX_BYTES;
+
 const sendValidationError = (res, message) =>
   res.status(400).json({ success: false, message });
 
+
+// Registartion 
 const registerUser = async (req, res) => {
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const name = typeof body.name === "string" ? body.name.trim() : "";
@@ -97,6 +106,8 @@ const registerUser = async (req, res) => {
   }
 };
 
+
+// Login 
 const loginUser = async (req, res) => {
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const email = normalizeEmail(body.email);
@@ -158,6 +169,8 @@ const loginUser = async (req, res) => {
   }
 };
 
+
+// Forget password 
 const forgotPassword = async (req, res) => {
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const email = normalizeEmail(body.email);
@@ -180,11 +193,13 @@ const forgotPassword = async (req, res) => {
     const user = await User.findOne({ email });
     if (user) {
       const resetToken = crypto.randomBytes(32).toString("hex");
-      user.passwordResetTokenHash = crypto
+      const resetTokenHash = crypto
         .createHash("sha256")
         .update(resetToken)
         .digest("hex");
-      user.passwordResetExpires = new Date(Date.now() + PASSWORD_RESET_TTL_MS);
+      // Only the hash is persisted; the raw token is delivered once by email.
+      user.resetPasswordToken = resetTokenHash;
+      user.resetPasswordExpires = new Date(Date.now() + PASSWORD_RESET_TTL_MS);
       await user.save();
 
       try {
@@ -193,8 +208,13 @@ const forgotPassword = async (req, res) => {
         console.error("Password reset email delivery failed:", emailError.message);
         try {
           await User.updateOne(
-            { _id: user._id },
-            { $unset: { passwordResetTokenHash: 1, passwordResetExpires: 1 } }
+            { _id: user._id, resetPasswordToken: resetTokenHash },
+            {
+              $unset: {
+                resetPasswordToken: 1,
+                resetPasswordExpires: 1,
+              },
+            }
           );
         } catch (cleanupError) {
           console.error(
@@ -218,6 +238,8 @@ const forgotPassword = async (req, res) => {
   }
 };
 
+
+//Reset
 const resetPassword = async (req, res) => {
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const { token, password } = body;
@@ -229,29 +251,36 @@ const resetPassword = async (req, res) => {
   ) {
     return sendValidationError(res, "A valid reset token and new password are required.");
   }
-  if (!isValidPassword(password)) {
+  if (!isValidResetPassword(password)) {
     return sendValidationError(
       res,
-      "Password must be at least 6 characters, contain an uppercase letter, and be no more than 72 bytes."
+      "Password must be at least 8 characters and no more than 72 bytes."
     );
   }
 
   try {
-    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+    const resetTokenHash = crypto
+      .createHash("sha256")
+      .update(token)
+      .digest("hex");
+    // Atomically consume the valid, unexpired token with the password update.
     const result = await User.updateOne(
       {
-        passwordResetTokenHash: tokenHash,
-        passwordResetExpires: { $gt: new Date() },
+        resetPasswordToken: resetTokenHash,
+        resetPasswordExpires: { $gt: new Date() },
       },
       {
         $set: { password: await bcrypt.hash(password, 12) },
-        $unset: { passwordResetTokenHash: 1, passwordResetExpires: 1 },
+        $unset: {
+          resetPasswordToken: 1,
+          resetPasswordExpires: 1,
+        },
       },
       { runValidators: true }
     );
 
     if (result.matchedCount === 0) {
-      return sendValidationError(res, "This password reset link is invalid or expired.");
+      return sendValidationError(res, "This reset link is invalid or has expired.");
     }
 
     return res.status(200).json({

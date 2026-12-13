@@ -8,9 +8,10 @@ const connectDB = async () => {
 
         // Select database URL based on environment
         const mongoURI =
-            environment === "production"
+            process.env.MONGO_URI ||
+            (environment === "production"
                 ? process.env.MONGO_URI_PROD
-                : process.env.MONGO_URI_DEV;
+                : process.env.MONGO_URI_DEV);
 
         // Check if database URL exists
         if (!mongoURI) {

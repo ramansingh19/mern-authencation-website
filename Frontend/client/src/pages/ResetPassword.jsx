@@ -1,28 +1,27 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout";
 import PasswordField from "../components/PasswordField";
 import api, { getApiError } from "../lib/api";
 
 function ResetPassword() {
-  const [searchParams] = useSearchParams();
+  const { token = "" } = useParams();
   const navigate = useNavigate();
-  const token = searchParams.get("token") || "";
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const hasValidToken = /^[a-f0-9]{64}$/i.test(token);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
 
     if (
-      password.length < 6 ||
-      new TextEncoder().encode(password).length > 72 ||
-      !/[A-Z]/.test(password)
+      Array.from(password).length < 8 ||
+      new TextEncoder().encode(password).length > 72
     ) {
-      setError("Use at least 6 characters, one uppercase letter, and no more than 72 bytes.");
+      setError("Use at least 8 characters and no more than 72 bytes.");
       return;
     }
     if (password !== confirmPassword) {
@@ -38,7 +37,7 @@ function ResetPassword() {
         state: { notice: data.message },
       });
     } catch (requestError) {
-      setError(getApiError(requestError, "This link may have expired. Request a new reset link."));
+      setError(getApiError(requestError, "This reset link is invalid or expired. Request a new one."));
     } finally {
       setIsSubmitting(false);
     }
@@ -48,10 +47,10 @@ function ResetPassword() {
     <AuthLayout eyebrow="Set a new password">
       <div className="form-heading">
         <h1>Choose a new password</h1>
-        <p>Make it memorable to you and difficult for anyone else to guess.</p>
+        <p>Use at least 8 characters and choose a password you haven’t used before.</p>
       </div>
 
-      {!token ? (
+      {!hasValidToken ? (
         <div className="form-alert form-alert-error" role="alert">
           This reset link is incomplete or invalid. <Link className="text-link" to="/forgot-password">Request another link</Link>.
         </div>
@@ -74,7 +73,7 @@ function ResetPassword() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
-            <p className="field-hint">At least 6 characters, including one uppercase letter.</p>
+            <p className="field-hint">At least 8 characters.</p>
 
             <label className="field-label" htmlFor="reset-confirm-password">
               Confirm new password

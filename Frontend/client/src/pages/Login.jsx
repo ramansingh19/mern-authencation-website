@@ -22,7 +22,7 @@ function Login() {
     try {
       const { data } = await api.post("/auth/login", { email, password });
       signIn(data);
-      navigate("/dashboard", { replace: true });
+      navigate("/", { replace: true });
     } catch (requestError) {
       setError(getApiError(requestError, "We couldn’t sign you in. Please try again."));
     } finally {

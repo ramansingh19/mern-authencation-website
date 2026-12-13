@@ -10,24 +10,25 @@ import api from "../lib/api";
 const SESSION_KEY = "auth-session";
 
 const readStoredSession = () => {
-  const storedSession = sessionStorage.getItem(SESSION_KEY);
+  const storedSession = localStorage.getItem(SESSION_KEY);
   if (!storedSession) return null;
 
   try {
     const session = JSON.parse(storedSession);
     if (
       typeof session.token === "string" &&
+      session.token.trim().length > 0 &&
       session.user &&
       session.expiresAt > Date.now()
     ) {
       return session;
     }
   } catch {
-    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
     return null;
   }
 
-  sessionStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(SESSION_KEY);
   return null;
 };
 
@@ -41,13 +42,13 @@ export function AuthProvider({ children }) {
       user,
       expiresAt: Date.now() + expiresIn * 1000,
     };
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
+    localStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
     setSession(nextSession);
     setIsCheckingSession(true);
   }, []);
 
   const signOut = useCallback(() => {
-    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
     setSession(null);
     setIsCheckingSession(false);
   }, []);
@@ -85,7 +86,7 @@ export function AuthProvider({ children }) {
     () => ({
       user: session?.user ?? null,
       token: session?.token ?? null,
-      isAuthenticated: Boolean(session),
+      isAuthenticated: Boolean(session?.token),
       isCheckingSession,
       signIn,
       signOut,

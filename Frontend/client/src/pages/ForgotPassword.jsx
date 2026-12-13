@@ -29,7 +29,7 @@ function ForgotPassword() {
     <AuthLayout eyebrow="Account recovery">
       <div className="form-heading">
         <h1>Forgot your password?</h1>
-        <p>Enter the email linked to your account and we’ll send a reset link.</p>
+        <p>Enter your account email and we’ll send you a password reset link.</p>
       </div>
 
       {message && (

@@ -8,7 +8,7 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const storedSession = sessionStorage.getItem("auth-session");
+  const storedSession = localStorage.getItem("auth-session");
   if (storedSession) {
     try {
       const { token } = JSON.parse(storedSession);
@@ -16,7 +16,7 @@ api.interceptors.request.use((config) => {
         config.headers.Authorization = `Bearer ${token}`;
       }
     } catch {
-      sessionStorage.removeItem("auth-session");
+      localStorage.removeItem("auth-session");
     }
   }
   return config;
