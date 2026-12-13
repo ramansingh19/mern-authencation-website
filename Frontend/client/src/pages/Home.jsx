@@ -8,14 +8,14 @@ function Home() {
     <main>
       <section className="home-hero page-container">
         <div className="hero-copy">
-          <span className="eyebrow"><span className="eyebrow-dot" /> YOUR SPACE, IN SYNC</span>
+          <span className="eyebrow"><span className="eyebrow-dot" /> Your space, in sync</span>
           <h1>
             A clearer way to
-            <span className="hero-accent"> move forward.</span>
+            <span className="hero-accent">move forward.</span>
           </h1>
           <p>
-            One thoughtful place for your account, your profile, and the next
-            thing you want to make happen.
+            One quiet place for your account, your profile, and whatever you
+            want to do next — without the clutter.
           </p>
           <div className="hero-actions">
             <Link
@@ -42,34 +42,18 @@ function Home() {
           </div>
         </div>
 
-        <div className="hero-visual" aria-label="A preview of your Northstar account">
-          <div className="visual-glow" />
-          <div className="visual-orbit visual-orbit-one" />
-          <div className="visual-orbit visual-orbit-two" />
-          <div className="visual-spark spark-one">✦</div>
-          <div className="visual-spark spark-two">✧</div>
-          <div className="visual-card">
-            <div className="visual-card-top">
-              <span className="visual-brand-mark">N</span>
-              <span className="visual-menu"><i /><i /><i /></span>
-            </div>
-            <div className="visual-avatar">N</div>
-            <span className="visual-kicker">YOUR WORKSPACE</span>
-            <strong>{user?.name || "A little more clarity"}</strong>
-            <span className="visual-email">
-              {user?.email || "Everything in its right place"}
-            </span>
-            <div className="visual-divider" />
-            <div className="visual-card-footer">
-              <span><i className="visual-live-dot" /> Account protected</span>
-              <span className="visual-arrow">↗</span>
+        <div className="hero-visual" aria-label="A Northstar night sky">
+          <div className="visual-sky">
+            <span className="sky-star sky-star-one">✦</span>
+            <span className="sky-star sky-star-two">✧</span>
+            <span className="sky-star sky-star-three">✦</span>
+            <span className="sky-star sky-star-four">★</span>
+            <div className="sky-copy">
+              <span className="sky-kicker">Tonight’s bearing</span>
+              <strong>{user?.name || "True north"}</strong>
+              <span>{user?.email || "A little more room to think."}</span>
             </div>
           </div>
-          <div className="floating-note">
-            <span className="floating-note-check">✓</span>
-            <span><strong>All set</strong><small>Your space is ready</small></span>
-          </div>
-          <div className="visual-caption">A little more room to think.</div>
         </div>
       </section>
 
@@ -84,19 +68,19 @@ function Home() {
           <span className="feature-number">02</span>
           <div className="feature-icon feature-icon-lilac">⌘</div>
           <h2>Stay in control</h2>
-          <p>Your profile and account details are always within reach.</p>
+          <p>Your profile and account details stay close, never buried.</p>
         </div>
         <div className="feature-card">
           <span className="feature-number">03</span>
           <div className="feature-icon feature-icon-green">✓</div>
           <h2>Sign in securely</h2>
-          <p>Private account access, with helpful recovery when you need it.</p>
+          <p>Private access, with a recovery path when you need one.</p>
         </div>
       </section>
 
       <footer className="site-footer page-container">
         <span>© {new Date().getFullYear()} Northstar</span>
-        <span>Thoughtful tools for your everyday.</span>
+        <span>Thoughtful tools for everyday work.</span>
       </footer>
     </main>
   );

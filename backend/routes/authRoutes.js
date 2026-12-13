@@ -10,7 +10,7 @@ const {
   resetPassword,
   getCurrentUser,
 } = require("../controllers/authController");
-const authMiddleware = require("../middleware/authmiddleware");
+const authMiddleware = require("../middleware/authMiddleware");
 
 const authAttemptLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

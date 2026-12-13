@@ -2,7 +2,10 @@ const crypto = require("node:crypto");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/userModels");
-const { sendPasswordResetEmail } = require("../services/emailService");
+const {
+  assertPasswordResetEmailConfigured,
+  sendPasswordResetEmail,
+} = require("../services/emailService");
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_MIN_LENGTH = 6;
@@ -117,10 +120,12 @@ const loginUser = async (req, res) => {
 
   try {
     const user = await User.findOne({ email }).select("+password");
-    const passwordMatches =
-      user && (await bcrypt.compare(password, user.password));
+    const passwordHash =
+      user?.password ||
+      "$2a$12$C6UzMDM.H6dfI/e0MH/1A.5Zzwy.BUk6adkuaTwc1q1AemxiGqnWq";
+    const passwordMatches = await bcrypt.compare(password, passwordHash);
 
-    if (!passwordMatches) {
+    if (!user || !passwordMatches) {
       return res.status(401).json({
         success: false,
         message: "Invalid email or password.",
@@ -159,6 +164,16 @@ const forgotPassword = async (req, res) => {
 
   if (!email || email.length > 254 || !EMAIL_REGEX.test(email)) {
     return sendValidationError(res, "Please enter a valid email address.");
+  }
+
+  try {
+    assertPasswordResetEmailConfigured();
+  } catch (configError) {
+    console.error("Password reset unavailable:", configError.message);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to process the request right now. Please try again later.",
+    });
   }
 
   try {

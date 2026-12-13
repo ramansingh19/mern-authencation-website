@@ -9,7 +9,7 @@ function Profile() {
     <main className="workspace-page page-container">
       <div className="workspace-heading profile-heading">
         <div>
-          <span className="eyebrow"><span className="eyebrow-dot" /> YOUR ACCOUNT</span>
+          <span className="eyebrow"><span className="eyebrow-dot" /> Your account</span>
           <h1>Your profile</h1>
           <p>A simple overview of the details connected to your account.</p>
         </div>
@@ -20,8 +20,6 @@ function Profile() {
 
       <section className="profile-card">
         <div className="profile-cover">
-          <div className="cover-orb cover-orb-one" />
-          <div className="cover-orb cover-orb-two" />
           <span className="cover-label">NORTHSTAR / MEMBER</span>
         </div>
         <div className="profile-identity">
@@ -35,19 +33,19 @@ function Profile() {
 
         <div className="profile-details">
           <div className="profile-detail">
-            <span className="detail-label">FULL NAME</span>
+            <span className="detail-label">Full name</span>
             <strong>{user?.name || "Not provided"}</strong>
           </div>
           <div className="profile-detail">
-            <span className="detail-label">EMAIL ADDRESS</span>
+            <span className="detail-label">Email address</span>
             <strong>{user?.email || "Not provided"}</strong>
           </div>
           <div className="profile-detail">
-            <span className="detail-label">ACCOUNT ACCESS</span>
+            <span className="detail-label">Account access</span>
             <strong>Protected sign-in</strong>
           </div>
           <div className="profile-detail">
-            <span className="detail-label">PROFILE SETTINGS</span>
+            <span className="detail-label">Profile settings</span>
             <strong>Managed securely</strong>
           </div>
         </div>

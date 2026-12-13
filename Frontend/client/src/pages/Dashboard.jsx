@@ -9,9 +9,9 @@ function Dashboard() {
     <main className="workspace-page page-container">
       <div className="workspace-heading">
         <div>
-          <span className="eyebrow"><span className="eyebrow-dot" /> YOUR WORKSPACE</span>
+          <span className="eyebrow"><span className="eyebrow-dot" /> Your workspace</span>
           <h1>Good to have you here, {firstName}.</h1>
-          <p>Your account is ready. Here’s your Northstar at a glance.</p>
+          <p>Your account is ready. Here’s Northstar at a glance.</p>
         </div>
         <Link className="button button-primary" to="/profile">
           View profile <span aria-hidden="true">→</span>
@@ -20,41 +20,38 @@ function Dashboard() {
 
       <section className="dashboard-welcome">
         <div className="welcome-copy">
-          <span className="welcome-label">A FRESH START</span>
+          <span className="welcome-label">A fresh start</span>
           <h2>Make space for what matters.</h2>
           <p>
-            Your personal space is set up and ready. You can review your account
-            details or come back whenever you need a moment of clarity.
+            Your personal space is set up. Review your details, or come back
+            whenever you need a quieter moment.
           </p>
           <Link className="welcome-link" to="/profile">
             Review your account <span aria-hidden="true">↗</span>
           </Link>
         </div>
         <div className="welcome-art" aria-hidden="true">
-          <div className="welcome-art-circle" />
-          <div className="welcome-art-line line-one" />
-          <div className="welcome-art-line line-two" />
           <div className="welcome-art-star">✦</div>
-          <div className="welcome-art-pill">NORTHSTAR&nbsp; / &nbsp;01</div>
+          <div className="welcome-art-pill">NORTHSTAR / 01</div>
         </div>
       </section>
 
       <section className="dashboard-grid" aria-label="Account overview">
         <article className="overview-card">
           <span className="overview-icon icon-mint">✓</span>
-          <span className="overview-label">ACCOUNT STATUS</span>
+          <span className="overview-label">Account status</span>
           <strong>Looking good</strong>
           <p>You’re signed in and ready to go.</p>
         </article>
         <article className="overview-card">
           <span className="overview-icon icon-blue">@</span>
-          <span className="overview-label">SIGNED IN AS</span>
+          <span className="overview-label">Signed in as</span>
           <strong className="overview-email">{user?.email}</strong>
           <p>Your email is linked to this account.</p>
         </article>
         <article className="overview-card overview-card-link">
           <span className="overview-icon icon-lilac">↗</span>
-          <span className="overview-label">YOUR DETAILS</span>
+          <span className="overview-label">Your details</span>
           <strong>Profile & account</strong>
           <p>Check the information associated with your account.</p>
           <Link className="card-link" to="/profile">Open profile <span aria-hidden="true">→</span></Link>

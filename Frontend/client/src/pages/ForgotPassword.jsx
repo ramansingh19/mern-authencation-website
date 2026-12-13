@@ -26,7 +26,7 @@ function ForgotPassword() {
   };
 
   return (
-    <AuthLayout eyebrow="ACCOUNT RECOVERY">
+    <AuthLayout eyebrow="Account recovery">
       <div className="form-heading">
         <h1>Forgot your password?</h1>
         <p>Enter the email linked to your account and we’ll send a reset link.</p>

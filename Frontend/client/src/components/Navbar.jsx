@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
+import BrandMark from "./BrandMark";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -17,17 +18,7 @@ function Navbar() {
     <header className="site-header">
       <nav className="site-nav" aria-label="Main navigation">
         <Link className="brand" to="/" aria-label="Northstar home">
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path
-                d="M8 16.4 13.2 22 24 10"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
+          <BrandMark />
           <span>Northstar</span>
         </Link>
 
@@ -50,7 +41,7 @@ function Navbar() {
                 </span>
                 <span className="nav-user-name">{user?.name || "Your account"}</span>
               </span>
-              <button className="button button-outline button-compact" onClick={handleSignOut}>
+              <button className="button button-outline button-compact" onClick={handleSignOut} type="button">
                 Sign out
               </button>
             </>

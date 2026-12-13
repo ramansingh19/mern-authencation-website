@@ -59,7 +59,7 @@ function Register() {
   };
 
   return (
-    <AuthLayout eyebrow="GET STARTED">
+    <AuthLayout eyebrow="Get started">
       <div className="form-heading">
         <h1>Create your account</h1>
         <p>A few details and you’ll be ready to go.</p>

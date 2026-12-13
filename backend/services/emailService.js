@@ -1,6 +1,6 @@
 const nodemailer = require("nodemailer");
 
-const sendPasswordResetEmail = async (email, token) => {
+const getPasswordResetMailConfig = () => {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, FRONTEND_URL } =
     process.env;
   const port = Number(SMTP_PORT);
@@ -22,6 +22,17 @@ const sendPasswordResetEmail = async (email, token) => {
     throw new Error("FRONTEND_URL must use HTTP or HTTPS.");
   }
 
+  return { SMTP_HOST, port, SMTP_USER, SMTP_PASS, SMTP_FROM, frontendUrl };
+};
+
+const assertPasswordResetEmailConfigured = () => {
+  getPasswordResetMailConfig();
+};
+
+const sendPasswordResetEmail = async (email, token) => {
+  const { SMTP_HOST, port, SMTP_USER, SMTP_PASS, SMTP_FROM, frontendUrl } =
+    getPasswordResetMailConfig();
+
   const resetUrl = new URL("/reset-password", frontendUrl);
   resetUrl.searchParams.set("token", token);
   const transporter = nodemailer.createTransport({
@@ -42,4 +53,7 @@ const sendPasswordResetEmail = async (email, token) => {
   });
 };
 
-module.exports = { sendPasswordResetEmail };
+module.exports = {
+  assertPasswordResetEmailConfigured,
+  sendPasswordResetEmail,
+};

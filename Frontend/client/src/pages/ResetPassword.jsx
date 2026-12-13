@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout";
+import PasswordField from "../components/PasswordField";
 import api, { getApiError } from "../lib/api";
 
 function ResetPassword() {
@@ -44,7 +45,7 @@ function ResetPassword() {
   };
 
   return (
-    <AuthLayout eyebrow="SET A NEW PASSWORD">
+    <AuthLayout eyebrow="Set a new password">
       <div className="form-heading">
         <h1>Choose a new password</h1>
         <p>Make it memorable to you and difficult for anyone else to guess.</p>
@@ -65,30 +66,26 @@ function ResetPassword() {
             <label className="field-label" htmlFor="reset-password">
               New password
             </label>
-            <input
-              className="text-input"
+            <PasswordField
               id="reset-password"
-              type="password"
+              name="password"
               autoComplete="new-password"
               placeholder="Create a new password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              required
             />
             <p className="field-hint">At least 6 characters, including one uppercase letter.</p>
 
             <label className="field-label" htmlFor="reset-confirm-password">
               Confirm new password
             </label>
-            <input
-              className="text-input"
+            <PasswordField
               id="reset-confirm-password"
-              type="password"
+              name="confirmPassword"
               autoComplete="new-password"
               placeholder="Enter your password again"
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
-              required
             />
             <button className="button button-primary button-full" disabled={isSubmitting}>
               {isSubmitting ? "Updating password…" : "Reset password"}

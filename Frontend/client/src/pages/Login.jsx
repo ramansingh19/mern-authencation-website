@@ -31,7 +31,7 @@ function Login() {
   };
 
   return (
-    <AuthLayout eyebrow="WELCOME BACK">
+    <AuthLayout eyebrow="Welcome back">
       <div className="form-heading">
         <h1>Sign in to your account</h1>
         <p>Enter your details below to continue.</p>
